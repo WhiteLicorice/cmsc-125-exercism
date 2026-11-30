@@ -25,33 +25,15 @@ Install Make and QEMU's user-mode emulators:
 sudo apt install make qemu-user
 ```
 
-Then install Zig 0.15.2 or later as described under [Direct download][zig-install].
+Then install Zig 0.16.0, the version that the course scorer uses.
+The CMSC 125 `b1` manual gives the commands.
 
-## Fedora
+## Other Distributions
 
-Install all three tools with:
+Install Make and QEMU's user-mode emulators with your package manager.
+Then install Zig 0.16.0.
 
-```shell
-sudo dnf install zig make qemu-user
-```
-
-## Arch Linux
-
-Install all three tools with:
-
-```shell
-sudo pacman -S zig make qemu-user
-```
-
-## openSUSE Tumbleweed
-
-Install all three tools with:
-
-```shell
-sudo zypper install zig make qemu-linux-user
-```
-
-## Checking your installation
+## Checking Your Installation
 
 Confirm that all three tools are found:
 
@@ -61,16 +43,13 @@ make --version
 qemu-riscv32 --version
 ```
 
-Then download an exercise with the Exercism CLI and run its tests:
+Then run one exercise from the root of your fork:
 
 ```shell
-exercism download --track=risc-v --exercise=hello-world
-cd ~/exercism/risc-v/hello-world/
-make
+make test EXERCISE=hello-world
 ```
 
 [zig]: https://ziglang.org/
-[zig-install]: https://ziglang.org/learn/getting-started/#direct
 [make]: https://www.gnu.org/software/make/
 [qemu]: https://www.qemu.org/
 [wsl]: https://docs.microsoft.com/en-gb/windows/wsl/about

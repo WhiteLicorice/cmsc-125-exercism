@@ -22,7 +22,7 @@ add_numbers:
 
 On this track you write 32-bit RISC-V assembly.
 You do not need any RISC-V hardware: your programs are tested on an emulator, which pretends to be a RISC-V processor.
-You can solve exercises in the online editor, or on your own computer using free tools.
+You solve the exercises on your own computer using free tools.
 
 Learning assembly takes patience, but it pays off.
 Once you have seen what a loop or a function call looks like to the processor, every other programming language makes a little more sense.

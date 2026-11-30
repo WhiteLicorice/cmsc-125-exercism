@@ -6,7 +6,7 @@ The repository comes from the Exercism RISC-V track.
 The fork keeps the full upstream practice catalog of 77 exercises with the exact difficulty value that upstream assigns to each exercise.
 Read [UPSTREAM.md](UPSTREAM.md) for the original text and the attribution.
 
-## Your identity
+## Your Identity
 
 Fill in this table before you submit your work.
 
@@ -16,14 +16,22 @@ Fill in this table before you submit your work.
 | Student number | <your student number> |
 | GitHub account | <your GitHub username> |
 
-## What you do
+## What You Do
 
-1. Pick exercises until the total reaches 100 points.
-2. Write each solution in the solution file of the exercise.
-3. Claim each finished exercise in `completed.txt`.
-4. Explain each solution in `EXPLANATIONS.md`.
-5. Push your work.
-6. Submit the repository URL, the full commit hash, and the CI evidence from that commit.
+1. Enable workflows in the **Actions** tab of your fork.
+2. Fill in the identity table.
+3. Pick exercises until the total reaches 100 points.
+4. Write each solution in the solution file of the exercise.
+5. Claim each finished exercise in `completed.txt`.
+6. Explain each solution in `EXPLANATIONS.md`.
+7. Push your work.
+8. Submit the repository URL, the full commit hash, and the CI evidence from that commit.
+
+Each exercise states its task in `.docs/instructions.md`.
+Some exercises add `.docs/introduction.md` for background.
+Some exercises add `.docs/instructions.append.md` with details such as the output format.
+The test file declares each function that your solution must define, in an `extern` line.
+The dot hides the `.docs` folder, so list it with `ls -a`.
 
 ## Points
 
@@ -38,7 +46,7 @@ The marks are uncapped.
 Ten easy exercises reach 100 points.
 `CATALOG.md` lists every exercise, its difficulty, its classification, and its points.
 
-## Run one exercise
+## Run One Exercise
 
 Run the public test suite of one exercise:
 
@@ -50,7 +58,7 @@ The command builds the solution and the test with Zig.
 It runs the test program with `qemu-riscv32` and prints the test result.
 An unknown slug stops with an error.
 
-## Score your claims
+## Score Your Claims
 
 Run the scorer:
 
@@ -59,7 +67,7 @@ make test-lab0
 ```
 
 The scorer reads `completed.txt`.
-It runs each claimed exercise with a 60 second limit.
+It runs each claimed exercise with a 60-second limit.
 It prints the number of passed, failed, and skipped tests of each exercise.
 It prints the earned points and the marks.
 An exercise earns its points only when every test runs and passes.
@@ -77,7 +85,7 @@ The instructor review compares the other protected files with the course tag.
 Those files include `config.json` and `.github/`.
 The instructor review also flags a system call in a solution.
 
-## Claim an exercise
+## Claim an Exercise
 
 Put one slug on each line of `completed.txt`.
 The file ignores a blank line and a line that starts with `#`.
@@ -88,10 +96,12 @@ leap
 ```
 
 Write one entry for each claim in `EXPLANATIONS.md`.
-The instructor grades the explanations by review.
+Start each entry with a `## ` heading that holds the slug.
+The instructor reads the entries during review.
+Explanations carry no separate score.
 CI prints a warning when an entry is missing. The points stay.
 
-## Files that you may change
+## Files That You May Change
 
 Change only these files:
 
@@ -103,13 +113,13 @@ Change only these files:
 Every other file is protected.
 The tests, `vendor/`, every `Makefile`, `.meta/`, `config.json`, the catalog,
 `bin/`, and `.github/` are protected.
-The instructor compares your fork with the course tag `v1.4`.
+The instructor compares your fork with the course tag `v1.5`.
 
 Each exercise has an example solution in `.meta/example.S`.
 The exercise `Makefile` does not compile this file.
 The example is public. Do not copy it.
 
-## The toolchain
+## The Toolchain
 
 The exercises use Zig, C, and Unity.
 The test program runs with `qemu-riscv32`.
@@ -124,7 +134,7 @@ A Linux student installs the same tools on the Linux host.
 The course operating system later uses Clang and QEMU system mode, `qemu-system-riscv32`.
 That is a different runtime.
 
-## Continuous integration
+## Continuous Integration
 
 The workflow `.github/workflows/lab0.yml` scores the submitted commit.
 It prints the full commit hash before it scores.
