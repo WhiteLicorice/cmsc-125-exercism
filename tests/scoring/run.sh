@@ -475,6 +475,36 @@ case_missing_explanation() {
   expect_rc 0 && expect_line "TOTAL POINTS: 100" && expect_line "warning: no explanation for hello-world"
 }
 
+# A slug is an ordinary word, so only its heading counts as an explanation.
+# The prose of one entry names the other claim. A CRLF heading counts.
+case_explanation_heading() {
+  local dir s
+  dir="$(new_submission exp-heading leap change two-fer)"
+  for s in leap change two-fer; do use_example "${dir}" "${s}"; done
+  claim "${dir}" leap change two-fer
+  printf '# Explanations
+
+## leap
+
+The registers change.
+
+## two-fer
+
+Text.
+'     > "${dir}/EXPLANATIONS.md"
+  run_lab0 "${dir}"
+  expect_rc 0 && expect_line "warning: no explanation for change"     && expect_no_line "warning: no explanation for leap"     && expect_no_line "warning: no explanation for two-fer"
+}
+
+# The count line counts the claims that the scorer runs.
+case_scored_count() {
+  local dir; dir="$(new_submission scored-count leap)"
+  use_example "${dir}" leap
+  claim "${dir}" leap not-a-real-exercise leap-year
+  run_lab0 "${dir}"
+  expect_rc_nonzero && expect_line "-> scored 1 claimed exercises"     && expect_line "invalid slug: leap-year" && expect_line "TOTAL POINTS: 10"
+}
+
 # ---- review-fork cases ----------------------------------------------------
 
 RF_BARE=""
@@ -584,6 +614,15 @@ case_review_fork_unknown_exercise() {
   local commit; commit="$(rf_submit)"
   rf_run "${commit}"
   expect_rc_nonzero && expect_line "exercises/practice/not-an-exercise/not_an_exercise.S"
+}
+
+# A renamed protected file lists the old path and the new path.
+case_review_fork_renamed_path() {
+  rf_repo renamed-path
+  git -C "${RF_WORK}" mv exercises/practice/leap/Makefile notes.mk
+  local commit; commit="$(rf_submit)"
+  rf_run "${commit}"
+  expect_rc_nonzero && expect_line "exercises/practice/leap/Makefile"     && expect_line "notes.mk"
 }
 
 # An extra .S file in a real exercise folder is protected.
@@ -1118,9 +1157,12 @@ run_case missing-completed case_missing_completed
 run_case missing-catalog case_missing_catalog
 run_case catalog-freshness case_catalog_freshness
 run_case missing-explanation case_missing_explanation
+run_case explanation-heading case_explanation_heading
+run_case scored-count case_scored_count
 run_case review-fork-submitted-commit case_review_fork_submitted_commit
 run_case review-fork-unknown-exercise case_review_fork_unknown_exercise
 run_case review-fork-extra-solution case_review_fork_extra_solution
+run_case review-fork-renamed-path case_review_fork_renamed_path
 run_case review-fork-raw-text-subsection case_review_fork_raw_text_subsection
 run_case review-fork-flagged-data-subsection case_review_fork_flagged_data_subsection
 run_case review-fork-data-table case_review_fork_data_table

@@ -2,7 +2,7 @@
 # Run the complete public test suite of one exercise.
 # Usage: make test EXERCISE=<slug>
 #
-# Requires: bash, make, qemu-riscv32.
+# Requires: bash, make, zig, qemu-riscv32.
 
 set -uo pipefail
 

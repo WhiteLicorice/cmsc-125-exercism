@@ -10,7 +10,7 @@
 #
 # The environment variable LAB0_COURSE_URL sets the course repository.
 # The environment variable LAB0_COURSE_TAG sets the baseline tag.
-# The defaults are the course repository and v1.4.
+# The defaults are the course repository and v1.5.
 #
 # Exit 0 when no protected path changed. Exit 1 when a protected path changed.
 # Exit 2 on a setup error.
@@ -20,7 +20,7 @@
 set -uo pipefail
 
 COURSE_URL="${LAB0_COURSE_URL:-https://github.com/WhiteLicorice/cmsc-125-exercism.git}"
-COURSE_TAG="${LAB0_COURSE_TAG:-v1.4}"
+COURSE_TAG="${LAB0_COURSE_TAG:-v1.5}"
 
 if [ $# -ne 2 ]; then
   echo "usage: bin/review-fork <fork-url> <commit>" >&2
@@ -100,7 +100,7 @@ while IFS= read -r path; do
   else
     protected_paths+=("${path}")
   fi
-done < <(git -C "${tmp}/fork" diff --name-only "${COURSE_TAG}" "${commit}")
+done < <(git -C "${tmp}/fork" diff --name-only --no-renames "${COURSE_TAG}" "${commit}")
 
 echo "-> changed paths outside the permitted student files: ${#protected_paths[@]}"
 for path in "${protected_paths[@]-}"; do

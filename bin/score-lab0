@@ -11,7 +11,7 @@
 # Exit non-zero when a claim is invalid, duplicated, or incomplete, and when a
 # protected file changes.
 #
-# Requires: bash, make, qemu-riscv32, timeout, sha256sum.
+# Requires: bash, make, zig, qemu-riscv32, timeout, sha256sum.
 
 set -uo pipefail
 
@@ -78,7 +78,8 @@ report_path() {
 # ":<name>:PASS" record for each RUN_TEST in the test file, when no ":FAIL" or
 # ":IGNORE" record is present, when the summary Tests count matches the
 # RUN_TEST count, and when the summary is followed by OK. A solution that
-# prints its own summary fails one of these checks.
+# prints its own summary and returns fails one of these checks. A solution that
+# ends the process itself needs a system call. bin/review-fork flags that call.
 score_claim() {
   local slug="$1" dir="$2" expected="$3"
   local build_out run_out rc summary summary_line followed
@@ -285,7 +286,7 @@ done
 
 hashes_before="$(hash_protected)"
 
-echo "-> scored ${#claims[@]} claimed exercises"
+echo "-> scored ${#valid_claims[@]} claimed exercises"
 total_points=0
 incomplete=0
 for slug in "${valid_claims[@]}"; do
@@ -306,10 +307,11 @@ for slug in "${valid_claims[@]}"; do
   fi
 done
 
-# Warn about each claim with no explanation. Keep its points.
+# Warn about each claim with no explanation. Keep its points. An entry is a
+# "## <slug>" heading line, because many slugs are ordinary words.
 for slug in "${valid_claims[@]}"; do
   if [ -f "${EXPLANATIONS}" ] &&
-     grep -Eq "(^|[^A-Za-z0-9-])${slug}([^A-Za-z0-9-]|$)" "${EXPLANATIONS}"; then
+     grep -Eq "^##[[:space:]]+${slug}[[:space:]]*$" "${EXPLANATIONS}"; then
     continue
   fi
   echo "warning: no explanation for ${slug}"
