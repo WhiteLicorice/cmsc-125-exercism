@@ -54,7 +54,7 @@ return:
         ret
 
 open:
-        add     sp, sp, -8              /* Push character onto the stack */
+        addi    sp, sp, -16             /* Push character onto the stack */
         sb      t2, 0(sp)
         j       read
 
@@ -65,5 +65,5 @@ close:
         lb      t1, 0(sp)               /* Read the top opening bracket. */
         bne     t1, t2, restore         /* If different from expected, restore stack and report no match. */
 
-        addi    sp, sp, 8               /* Pop opening character from stack. */
+        addi    sp, sp, 16              /* Pop opening character from stack. */
         j       read

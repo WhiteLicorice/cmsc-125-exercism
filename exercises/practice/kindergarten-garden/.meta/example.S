@@ -25,11 +25,12 @@ plants:
         add     t4, t2, t4              /* pointer into diagram for student's third plant */
         addi    t5, t4, 1               /* pointer into diagram for student's fourth plant */
         addi    sp, sp, -16
-        sw      t2, -16(sp)
-        sw      t3, -12(sp)
-        sw      t4, -8(sp)
-        sw      t5, -4(sp)
-        add     t0, sp, -16
+        sw      t2, 0(sp)
+        sw      t3, 4(sp)
+        sw      t4, 8(sp)
+        sw      t5, 12(sp)
+        move    t0, sp                  /* pointer to the first saved pointer */
+        addi    t1, sp, 16              /* end of the four saved pointers */
 
 .next:
         lw      t2, 0(t0)
@@ -47,7 +48,7 @@ plants:
         addi    t3, t3, -' '
         bnez    t3, .copy
 
-        bne     t0, sp, .next
+        bne     t0, t1, .next
 
         addi    a0, a0, -2
         sb      zero, 0(a0)
