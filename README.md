@@ -90,7 +90,7 @@ The instructor review also flags a system call in a solution.
 Put one slug on each line of `completed.txt`.
 The file ignores a blank line and a line that starts with `#`.
 
-```text
+```
 hello-world
 leap
 ```
