@@ -11,7 +11,7 @@
 # Exit non-zero when a claim is invalid, duplicated, or incomplete, and when a
 # protected file changes.
 #
-# Requires: bash, make, zig, qemu-riscv32, timeout, sha256sum.
+# Requires: bash, git, make, zig, qemu-riscv32, timeout, sha256sum.
 
 set -uo pipefail
 
@@ -42,6 +42,12 @@ if [ ! -f "${CATALOG}" ]; then
 fi
 if [ ! -f "${COMPLETED}" ]; then
   echo "error: ${COMPLETED} is missing." >&2
+  print_zero_totals
+  exit 2
+fi
+# The scoring inputs are the tracked files, so the run needs the repository.
+if ! git -C "${ROOT}" rev-parse --git-dir >/dev/null 2>&1; then
+  echo "error: ${ROOT} is not a Git repository. Clone the fork with git." >&2
   print_zero_totals
   exit 2
 fi
@@ -263,19 +269,20 @@ for slug in "${valid_claims[@]}"; do
 done
 
 # List every protected file: catalog.tsv, Makefile, everything under bin/, and
-# every file under exercises/practice/ that is not a student solution. A
-# student solution file is not protected.
+# every file under exercises/practice/ that is not a student solution. The
+# contents come from the files that Git tracks, so an editor swap file and a
+# build output do not matter. A student solution file is not protected.
 declare -A solution_path=()
 for slug in "${!points_by_slug[@]}"; do
   solution_path["${ROOT}/exercises/practice/${slug}/${slug//-/_}.S"]=1
 done
 declare -a protected_files=()
 while IFS= read -r -d '' f; do
+  f="${ROOT}/${f}"
   [ -n "${solution_path["${f}"]:-}" ] && continue
+  [ -f "${f}" ] || continue
   protected_files+=("${f}")
-done < <(printf '%s\0' "${ROOT}/catalog.tsv" "${ROOT}/Makefile"
-         find "${ROOT}/bin" -type f -print0 2>/dev/null
-         find "${ROOT}/exercises/practice" -type f -print0 2>/dev/null)
+done < <(git -C "${ROOT}" ls-files -z -- catalog.tsv Makefile bin exercises/practice)
 for slug in "${valid_claims[@]}"; do
   own="${claim_dir["${slug}"]}/${slug//-/_}.S"
   while IFS= read -r -d '' f; do
