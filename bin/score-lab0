@@ -45,7 +45,8 @@ if [ ! -f "${COMPLETED}" ]; then
   print_zero_totals
   exit 2
 fi
-# The scoring inputs are the tracked files, so the run needs the repository.
+# In the repository, the scoring inputs are the tracked files, so the run
+# needs the repository.
 if ! git -C "${ROOT}" rev-parse --git-dir >/dev/null 2>&1; then
   echo "error: ${ROOT} is not a Git repository. Clone the fork with git." >&2
   print_zero_totals
@@ -269,9 +270,10 @@ for slug in "${valid_claims[@]}"; do
 done
 
 # List every protected file: catalog.tsv, Makefile, everything under bin/, and
-# every file under exercises/practice/ that is not a student solution. The
-# contents come from the files that Git tracks, so an editor swap file and a
-# build output do not matter. A student solution file is not protected.
+# every file under exercises/practice/ that is not a student solution. In the
+# repository, list the files that Git tracks, so an editor swap file or a build
+# output does not matter. In each private copy, list every file except the
+# solution of that claim. A student solution file is not protected.
 declare -A solution_path=()
 for slug in "${!points_by_slug[@]}"; do
   solution_path["${ROOT}/exercises/practice/${slug}/${slug//-/_}.S"]=1

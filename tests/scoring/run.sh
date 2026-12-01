@@ -39,8 +39,8 @@ new_submission() {
   done
   : > "${dir}/completed.txt"
   printf '# Explanations\n\nAdd one entry for each claimed exercise.\n' > "${dir}/EXPLANATIONS.md"
-  # The scorer hashes the files that Git tracks, so the submission is a
-  # repository with its files added.
+  # In the repository, the scorer hashes the files that Git tracks, so the
+  # submission is a repository with its files added.
   git -C "${dir}" init -q
   git -C "${dir}" add -A
   printf '%s\n' "${dir}"
