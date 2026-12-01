@@ -29,7 +29,7 @@ Otherwise it should encrypt or decrypt with the provided key.
 
 For the purpose of this exercise, digits are valid input but they are not encrypted.
 Spaces and punctuation characters are excluded.
-Ciphertext is written out in groups of fixed length separated by space, the traditional group size being `5` letters.
+Ciphertext is written out in groups of fixed length separated by a space, the traditional group size being `5` letters.
 This is to make it harder to guess encrypted text based on word boundaries.
 
 ## Decryption
