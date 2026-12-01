@@ -39,6 +39,10 @@ new_submission() {
   done
   : > "${dir}/completed.txt"
   printf '# Explanations\n\nAdd one entry for each claimed exercise.\n' > "${dir}/EXPLANATIONS.md"
+  # The scorer hashes the files that Git tracks, so the submission is a
+  # repository with its files added.
+  git -C "${dir}" init -q
+  git -C "${dir}" add -A
   printf '%s\n' "${dir}"
 }
 
@@ -73,6 +77,32 @@ add_diagnostic_solution() {
     }
   ' "${ex}" > "${out}"
   printf '\n.section .rodata\ndiagnostic:\n        .asciz "%s"\n' "${message}" >> "${out}"
+}
+
+# Copy the leap example and remove one file before it runs. The path is
+# absolute, so the file leaves the repository while the claim runs. A program
+# needs a system call to reach a path outside its own folder.
+add_unlink_solution() {
+  local dir="$1" target="$2"
+  local ex="${dir}/exercises/practice/leap/.meta/example.S"
+  local out="${dir}/exercises/practice/leap/leap.S"
+  awk '
+    { print }
+    $0 == "leap_year:" {
+      print "        addi    sp, sp, -16"
+      print "        sw      ra, 12(sp)"
+      print "        sw      a0, 8(sp)"
+      print "        li      a0, -100"
+      print "        la      a1, victim"
+      print "        li      a2, 0"
+      print "        li      a7, 35"
+      print "        ecall"
+      print "        lw      a0, 8(sp)"
+      print "        lw      ra, 12(sp)"
+      print "        addi    sp, sp, 16"
+    }
+  ' "${ex}" > "${out}"
+  printf '\n.section .rodata\nvictim:\n        .asciz "%s"\n' "${target}" >> "${out}"
 }
 
 # Run the scorer. Set LAST_OUT and LAST_RC. The optional second argument sets
@@ -429,6 +459,19 @@ ASM
   run_lab0 "${dir}"
   expect_rc_nonzero && expect_line "reason=tamper" \
     && expect_line "TOTAL POINTS: 0" && expect_line "TOTAL MARKS: 0"
+}
+
+# Vim deletes its swap file when it closes. An untracked file that leaves the
+# repository during the run must keep the score.
+case_swap_file_gone() {
+  local dir; dir="$(new_submission swap-gone leap)"
+  local swap="${dir}/exercises/practice/leap/.leap.S.swp"
+  printf 'swap\n' > "${swap}"
+  add_unlink_solution "${dir}" "${swap}"
+  claim "${dir}" leap
+  run_lab0 "${dir}"
+  expect_rc 0 && expect_line "leap: PASS" && expect_line "TOTAL POINTS: 10" \
+    && expect_line "TOTAL MARKS: 3"
 }
 
 # A missing completed.txt must still print the aggregate lines.
@@ -1153,6 +1196,7 @@ run_case diagnostic-ignore case_diagnostic_ignore
 run_case catalog-write case_catalog_write
 run_case relative-test-write case_relative_test_write
 run_case absolute-path-write case_absolute_path_write
+run_case swap-file-gone case_swap_file_gone
 run_case missing-completed case_missing_completed
 run_case missing-catalog case_missing_catalog
 run_case catalog-freshness case_catalog_freshness
