@@ -20,12 +20,12 @@ Fill in this table before you submit your work.
 
 1. Enable workflows in the **Actions** tab of your fork.
 2. Fill in the identity table.
-3. Pick exercises until the total reaches 100 points.
+3. Pick exercises and aim for 100 points or more.
 4. Write each solution in the solution file of the exercise.
 5. Claim each finished exercise in `completed.txt`.
 6. Explain each solution in `EXPLANATIONS.md`.
 7. Push your work.
-8. Submit the repository URL, the full commit hash, and the CI evidence from that commit.
+8. Email the repository URL, the full commit hash, and a screenshot of the green Lab 0 run.
 
 Each exercise states its task in `.docs/instructions.md`.
 Some exercises add `.docs/introduction.md` for background.
@@ -80,7 +80,7 @@ The inputs are `catalog.tsv`, the root `Makefile`, `bin/`, and the exercise file
 It hashes those inputs again after each claim.
 A change stops the scorer.
 The scorer prints `reason=tamper` with the changed path.
-It then prints 0 points and 0 marks, and exits non-zero.
+It then prints 0 points and 0 marks. The run ends with a `make: ***` error line.
 The instructor review compares the other protected files with the course tag.
 Those files include `config.json` and `.github/`.
 The instructor review also flags a system call in a solution.
@@ -113,11 +113,12 @@ Change only these files:
 Every other file is protected.
 The tests, `vendor/`, every `Makefile`, `.meta/`, `config.json`, the catalog,
 `bin/`, and `.github/` are protected.
-The instructor compares your fork with the course tag `v1.5`.
+The instructor compares your fork with the course tag `v1.6`.
 
 Each exercise has an example solution in `.meta/example.S`.
 The exercise `Makefile` does not compile this file.
 The example is public. Do not copy it.
+A copy earns no marks.
 
 ## The Toolchain
 

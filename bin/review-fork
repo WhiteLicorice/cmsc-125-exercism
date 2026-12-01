@@ -10,7 +10,7 @@
 #
 # The environment variable LAB0_COURSE_URL sets the course repository.
 # The environment variable LAB0_COURSE_TAG sets the baseline tag.
-# The defaults are the course repository and v1.5.
+# The defaults are the course repository and v1.6.
 #
 # Exit 0 when no protected path changed. Exit 1 when a protected path changed.
 # Exit 2 on a setup error.
@@ -20,7 +20,7 @@
 set -uo pipefail
 
 COURSE_URL="${LAB0_COURSE_URL:-https://github.com/WhiteLicorice/cmsc-125-exercism.git}"
-COURSE_TAG="${LAB0_COURSE_TAG:-v1.5}"
+COURSE_TAG="${LAB0_COURSE_TAG:-v1.6}"
 
 if [ $# -ne 2 ]; then
   echo "usage: bin/review-fork <fork-url> <commit>" >&2
@@ -172,10 +172,10 @@ for rel in "${permitted_paths[@]-}"; do
         echo "    [WARNING] ${rel} could not inspect the object"
         inspect=$((inspect + 1))
       else
-        allowed="$(printf '%s\n' "${allowed_raw}" | awk '{print $NF}' | sort -u)"
+        allowed_symbols="$(printf '%s\n' "${allowed_raw}" | awk '{print $NF}' | sort -u)"
         while IFS= read -r name; do
           [ -z "${name}" ] && continue
-          case $'\n'"${allowed}"$'\n' in
+          case $'\n'"${allowed_symbols}"$'\n' in
             *$'\n'"${name}"$'\n'*) ;;
             *)
               echo "    [WARNING] ${rel} calls an unexpected symbol: ${name}"
