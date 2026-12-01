@@ -10,12 +10,14 @@ To use it, you need three tools:
 
 ## macOS
 
-Launch a Linux virtual machine using any suitable virtualization solution (e.g., [Lima][lima]) and follow a Linux distribution section below.
+On macOS, use the Ubuntu virtual machine from `b1` Part 4.
+Then follow the Debian / Ubuntu section below.
 
 ## Windows
 
-Use [Windows Subsystem for Linux][wsl] and follow a Linux distribution section below.
-Alternatively, set up a Linux virtual machine.
+On Windows, use WSL2 with Ubuntu 24.04.
+The CMSC 125 `b1` manual, Part 3, gives the steps.
+Then follow the Debian / Ubuntu section below.
 
 ## Debian / Ubuntu
 
@@ -52,5 +54,3 @@ make test EXERCISE=hello-world
 [zig]: https://ziglang.org/
 [make]: https://www.gnu.org/software/make/
 [qemu]: https://www.qemu.org/
-[wsl]: https://docs.microsoft.com/en-gb/windows/wsl/about
-[lima]: https://lima-vm.io/
