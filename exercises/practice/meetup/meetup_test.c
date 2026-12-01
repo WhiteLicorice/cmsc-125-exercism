@@ -788,7 +788,7 @@ void test_when_first_friday_is_the_7th_the_last_day_of_the_first_week(void) {
     TEST_ASSERT_EQUAL_STRING("2012-12-07", buffer);
 }
 
-void test_when_last_saturday_in_february_in_a_nonleap_year_is_the_29th(void) {
+void test_when_last_saturday_in_february_in_a_leap_year_is_the_29th(void) {
 
     char buffer[BUFFER_SIZE];
 
@@ -804,7 +804,7 @@ void test_when_last_thursday_in_february_in_a_nonleap_year_is_not_the_29th(void)
     TEST_ASSERT_EQUAL_STRING("2300-02-22", buffer);
 }
 
-void test_when_fourth_monday_is_the_23nd_the_second_day_of_the_fourth_week(void) {
+void test_when_fourth_monday_is_the_23rd_the_second_day_of_the_fourth_week(void) {
 
     char buffer[BUFFER_SIZE];
 
@@ -909,8 +909,8 @@ int main(void) {
     RUN_TEST(test_last_wednesday_in_december_that_is_also_the_last_day_of_the_year);
     RUN_TEST(test_when_last_sunday_in_february_in_a_nonleap_year_is_not_the_29th);
     RUN_TEST(test_when_first_friday_is_the_7th_the_last_day_of_the_first_week);
-    RUN_TEST(test_when_last_saturday_in_february_in_a_nonleap_year_is_the_29th);
+    RUN_TEST(test_when_last_saturday_in_february_in_a_leap_year_is_the_29th);
     RUN_TEST(test_when_last_thursday_in_february_in_a_nonleap_year_is_not_the_29th);
-    RUN_TEST(test_when_fourth_monday_is_the_23nd_the_second_day_of_the_fourth_week);
+    RUN_TEST(test_when_fourth_monday_is_the_23rd_the_second_day_of_the_fourth_week);
     return UNITY_END();
 }

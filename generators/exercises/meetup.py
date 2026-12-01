@@ -29,7 +29,7 @@ extern void meetup(char *buffer, int year, int month, week_t week, dayofweek_t d
 def extra_cases():
     return [
         {
-            "description": "when last Saturday in February in a non-leap year is the 29th",
+            "description": "when last Saturday in February in a leap year is the 29th",
             "property": "meetup",
             "input": {
                 "year": 2020,
@@ -51,7 +51,7 @@ def extra_cases():
             "expected": "2300-02-22",
         },
         {
-            "description": "when fourth Monday is the 23nd, the second day of the fourth week",
+            "description": "when fourth Monday is the 23rd, the second day of the fourth week",
             "property": "meetup",
             "input": {
                 "year": 2468,
