@@ -2,7 +2,8 @@
 
 ## New to assembly?
 
-Each exercise comes with tests, and your job is to write code that makes them pass.
+Each exercise comes with tests.
+Your job is to write RISC-V assembly that makes them pass.
 The tests are written in C, so you will need to read a little C: enough to follow a function declaration and a test that checks its result.
 If you have written programs before, you already know the ideas behind loops, `if` statements and functions.
 In assembly you build those same ideas yourself, one small instruction at a time.

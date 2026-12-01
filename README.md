@@ -21,7 +21,10 @@ Fill in this table before you submit your work.
 1. Enable workflows in the **Actions** tab of your fork.
 2. Fill in the identity table.
 3. Pick exercises and aim for 100 points or more.
-4. Write each solution in the solution file of the exercise.
+4. Write each solution in RISC-V assembly, in `exercises/practice/<slug>/<snake_slug>.S`.
+   `<slug>` is the entry of the exercise in the Slug column of `CATALOG.md`.
+   `<snake_slug>` is the slug with `_` in place of each `-`.
+   For `hello-world`, the file is `exercises/practice/hello-world/hello_world.S`.
 5. Claim each finished exercise in `completed.txt`.
 6. Explain each solution in `EXPLANATIONS.md`.
 7. Push your work.
