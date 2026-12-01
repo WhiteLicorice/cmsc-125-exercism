@@ -65,7 +65,7 @@ next_digit:
 check_if_last:
         addi    a1, a1, 1               /* point to start of next span */
         addi    a2, a2, 1               /* point to end of next span */
-        ble     a2, t3, next_span       /* repeat until we have reached of digits */
+        ble     a2, t3, next_span       /* repeat until we reach the end of the digits */
 
         ret
 

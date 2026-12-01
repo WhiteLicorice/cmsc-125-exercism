@@ -97,7 +97,7 @@ next_adjacent:
 
         li      t3, ' '
         beqz    t6, write_square
-        addi    t3, t6, '0'             /* flower count, as aSCII digit */
+        addi    t3, t6, '0'             /* flower count, as ASCII digit */
 
 write_square:
         sb      t3, 0(a0)

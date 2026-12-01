@@ -1,6 +1,6 @@
 .section .rodata
 
-/* translation ascii value for given nucleotide A..Z */
+/* translation ASCII value for given nucleotide A..Z */
 table: .byte 85, 0, 71, 0, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0
 
 .text

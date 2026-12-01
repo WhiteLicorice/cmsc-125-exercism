@@ -28,7 +28,7 @@ stop:     .string ".\n"
 copy:
                                         /* copy string from source a2 to destination a0 */
         lb      t0, 0(a2)               /* load source byte */
-        addi    a2, a2, 1               /* increment souce pointer */
+        addi    a2, a2, 1               /* increment source pointer */
         sb      t0, 0(a0)               /* write byte to destination */
         addi    a0, a0, 1               /* increment destination pointer */
         bgtu    t0, t5, copy            /* repeat until we have reached terminator - \n or \0 */

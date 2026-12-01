@@ -71,7 +71,7 @@ decode:
         andi    t6, t5, 127             /* low 7 bits only */
         or      t4, t4, t6
         andi    t5, t5, 128
-        bnez    t5, .decode_read        /* if high bit it set, read remaining bytes */
+        bnez    t5, .decode_read        /* if the high bit is set, read remaining bytes */
 
         sw      t4, 0(a0)
         addi    a0, a0, 4

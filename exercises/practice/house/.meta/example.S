@@ -55,7 +55,7 @@ copy_string:
                                         /* copy string from source t3 to destination a0 */
         lb      t0, 0(t3)               /* load source byte */
         sb      t0, 0(a0)               /* write byte to destination */
-        addi    t3, t3, 1               /* increment souce pointer */
+        addi    t3, t3, 1               /* increment source pointer */
         addi    a0, a0, 1               /* increment destination pointer */
         bnez     t0, copy_string        /* repeat until we have reached null terminator */
 

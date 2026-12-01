@@ -1,10 +1,10 @@
 .text
 .global maximum_value
 
-/* extern uint62_t maximum_value(uint62_t maximum_weight, const item_t *items, size_t item_count); */
+/* extern uint32_t maximum_value(uint32_t maximum_weight, const item_t *items, size_t item_count); */
 maximum_value:
         move    t0, sp                  /* preserve stack pointer */
-        slli    a0, a0, 2               /* maximum_weight * sizeof(uint62_t) */
+        slli    a0, a0, 2               /* maximum_weight * sizeof(uint32_t) */
         slli    a2, a2, 3               /* item_count * sizeof(item_t) */
         add     a2, a1, a2              /* end of items */
 

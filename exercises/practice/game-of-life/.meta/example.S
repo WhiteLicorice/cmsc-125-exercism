@@ -14,7 +14,7 @@
 | `t0`     | temporary    | integer | previous row, shifted           |
 | `t1`     | temporary    | integer | current row, shifted            |
 | `t2`     | temporary    | integer | next row, shifted               |
-| `t3`     | temporary    | bit     | curent cell                     |
+| `t3`     | temporary    | bit     | current cell                    |
 | `t4`     | temporary    | bit     | next cell                       |
 | `t5`     | temporary    | integer | row for output                  |
 | `t6`     | temporary    | integer | current column                  |

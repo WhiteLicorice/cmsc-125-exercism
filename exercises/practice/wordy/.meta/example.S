@@ -64,7 +64,7 @@ read_word:
     Attempts to read a number from input string a1
     Writes the number to a3
     Jumps to `reject` if the input is invalid
-    a6 is 10
+    t1 is 10
 */
 read_number:
         li      t1, 10
