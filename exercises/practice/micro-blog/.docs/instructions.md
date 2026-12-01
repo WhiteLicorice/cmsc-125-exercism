@@ -4,7 +4,7 @@ You have identified a gap in the social media market for very very short posts.
 Now that Twitter allows 280 character posts, people wanting quick social media updates aren't being served.
 You decide to create your own social media network.
 
-To make your product noteworthy, you make it extreme and only allow posts of 5 or less characters.
+To make your product noteworthy, you make it extreme and only allow posts of 5 or fewer characters.
 Any posts of more than 5 characters should be truncated to 5.
 
 To allow your users to express themselves fully, you allow Emoji and other Unicode.
@@ -34,4 +34,4 @@ UTF-8 and UTF-16 are both variable length encodings, which means that different 
 Consider the letter 'a' and the emoji '😛'.
 In UTF-16 the letter takes 2 bytes but the emoji takes 4 bytes.
 
-The trick to this exercise is to use APIs designed around Unicode characters (codepoints) instead of Unicode codeunits.
+The trick to this exercise is to use APIs designed around Unicode characters (code points) instead of Unicode code units.

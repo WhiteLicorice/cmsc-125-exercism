@@ -6,7 +6,7 @@ Bob only ever answers one of five things:
 
 - **"Sure."**
   This is his response if you ask him a question, such as "How are you?"
-  The convention used for questions is that it ends with a question mark.
+  The convention used for questions is that they end with a question mark.
 - **"Whoa, chill out!"**
   This is his answer if you YELL AT HIM.
   The convention used for yelling is ALL CAPITAL LETTERS.

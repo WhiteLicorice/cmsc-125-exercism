@@ -4,7 +4,7 @@ Implement run-length encoding and decoding.
 
 Run-length encoding (RLE) is a simple form of data compression, where runs (consecutive data elements) are replaced by just one data value and count.
 
-For example we can represent the original 53 characters with only 13.
+For example, we can represent the original 53 characters with only 13.
 
 ```text
 "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB"  ->  "12WB12W3B24WB"

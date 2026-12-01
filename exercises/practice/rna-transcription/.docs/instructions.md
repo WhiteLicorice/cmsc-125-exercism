@@ -2,7 +2,7 @@
 
 Your task is to determine the RNA complement of a given DNA sequence.
 
-Both DNA and RNA strands are a sequence of nucleotides.
+Both DNA and RNA strands are sequences of nucleotides.
 
 The four nucleotides found in DNA are adenine (**A**), cytosine (**C**), guanine (**G**), and thymine (**T**).
 

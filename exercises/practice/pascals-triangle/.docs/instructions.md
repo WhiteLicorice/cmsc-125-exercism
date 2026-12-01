@@ -26,10 +26,11 @@ Let's look at the first 5 rows of Pascal's Triangle:
 
 The topmost row has one value, which is `1`.
 
-The leftmost and rightmost values have only one preceding position to consider, which is the position to its right respectively to its left.
+Each leftmost and rightmost value has only one preceding position to consider.
+That position is to the right for the leftmost value, and to the left for the rightmost value.
 With the topmost value being `1`, it follows from this that all the leftmost and rightmost values are also `1`.
 
 The other values all have two positions to consider.
-For example, the fifth row's (`1 4 6 4 1`) middle value is `6`, as the values to its left and right in the preceding row are `3` and `3`:
+For example, the fifth row's (`1 4 6 4 1`) middle value is `6`, as the values to its left and right in the preceding row are `3` and `3`.
 
 [wikipedia]: https://en.wikipedia.org/wiki/Pascal%27s_triangle
